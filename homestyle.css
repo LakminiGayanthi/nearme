@@ -1,0 +1,250 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* Header */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  padding: 15px 30px;
+  color: white;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 40px;
+  margin-right: 10px;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background: #2980b9;
+  color: white;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 15px auto;
+}
+
+.buttons-section {
+  margin-top: 20px;
+}
+
+.action-button {
+  display: inline-block;
+  background: #ecf0f1;
+  color: #2980b9;
+  padding: 10px 20px;
+  margin: 0 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.action-button:hover {
+  background: #d0d8dc;
+}
+
+/* About */
+.about-us {
+  padding: 60px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.about-us ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.about-us li {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.feature-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.tab {
+  flex: 1 1 200px;
+  max-width: 250px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.tab:hover {
+  transform: translateY(-5px);
+}
+
+.tab img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.tab h3 {
+  margin: 10px 0 8px;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.tab p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+
+/* Contact */
+/* Contact */
+.contact {
+  padding: 60px 20px;
+  background: #ecf0f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.contact form {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.contact textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact input[type="submit"] {
+  background-color: #27ae60;
+  color: white;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact input[type="submit"]:hover {
+  background-color: #1e8e4f;
+}
+
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .footer-content {
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .footer-links {
+    margin: 15px 0;
+  }
+
+  .footer-links a {
+    color: #f1f1f1;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+
+   .social-icons a {
+    display: inline-block;
+    color: #fff;
+    font-size: 24px;
+    margin: 0 10px;
+    transition: transform 0.3s;
+  }
+
+  .social-icons a:hover {
+    transform: scale(1.2);
+    color: #1da1f2;
+  }
+
+  .social-icons a:hover {
+    transform: scale(1.2);
+  }
+
+  @media screen and (max-width: 600px) {
+    .footer-links a {
+      display: block;
+      margin: 8px 0;
+    }
+  }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Province Table</title>
+  <link rel="stylesheet" href="custb.css">
+</head>
+<body style="background-image: url('resort4.jpg'); background-size: cover; background-repeat: no-repeat;">
+
+<div class="container">
+  <h1>Province Management</h1>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Province</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Near Me Restroom N</td>
+          <td>North</td>
+          <td><a href="add_northrestroom.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom E</td>
+          <td>East</td>
+          <td><a href="add_eastrestroom.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom S</td>
+          <td>South</td>
+          <td><a href="add_southrestrooms.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom W</td>
+          <td>West</td>
+          <td><a href="add_westrestroom.php" class="btn">Go</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="buttons">
+    <a href="veiwreviewbyowner.php" class="action-btn">View Review</a>
+    <a href="ownerupdate.php" class="action-btn">Owner Update</a>
+    <a href="deleteowner.php" class="action-btn">Delete Owner Account</a>
+    <a href="tabs.html" class="action-btn">Add Operations</a>
+    <a href="viewbooking.php" class="action-btn">view Bookings</a>
+    
+    <form method="POST" action="logout.php" onsubmit="return confirm('Are you sure you want to logout?');">
+  <input type="submit" class="logout-btn" value="Logout">
+</form>
+
+  </div>
+</div>
+
+</body>
+</html>

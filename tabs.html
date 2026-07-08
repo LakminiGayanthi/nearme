@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provinces Information</title>
+  <link rel="stylesheet" href="tab.css">
+</head>
+<body style="background-image: url('resort4.jpg'); background-size: cover; background-repeat: no-repeat;">
+
+<header>
+  <div class="logo">Adding Restrooms Dashboard</div>
+  
+</header>
+
+<div class="tabs-container">
+
+  <div class="tab-buttons">
+    <button class="tab-btn active" onclick="openTab('tab1')">North</button>
+    <button class="tab-btn" onclick="openTab('tab2')">East</button>
+    <button class="tab-btn" onclick="openTab('tab3')">South</button>
+    <button class="tab-btn" onclick="openTab('tab4')">West</button>
+  </div>
+
+  <div class="tab-content" id="tab1">
+    <h2>Add North Restrooms</h2>
+    <p>click on the above button to add new restrooms in north province</p>
+    <button onclick="location.href='add_northrestroom.php'" class="tab-btn-link">ADD</button>
+  </div>
+
+  <div class="tab-content" id="tab2" style="display:none;">
+    <h2>Add East Restrooms</h2>
+    <p>click on the above button to add new restrooms in north province</p>
+    <button onclick="location.href='add_eastrestroom.php'" class="tab-btn-link">ADD</button>
+  </div>
+
+  <div class="tab-content" id="tab3" style="display:none;">
+    <h2>Add South Restrooms</h2>
+    <p>click on the above button to add new restrooms in north province</p>
+    <button onclick="location.href='add_southrestrooms'" class="tab-btn-link">ADD</button>
+  </div>
+
+  <div class="tab-content" id="tab4" style="display:none;">
+    <h2>Add West Restrooms</h2>
+    <p>click on the above button to add new restrooms in north province</p>
+    <button onclick="location.href='add_westrestroom'" class="tab-btn-link">ADD</button>
+  </div>
+   <br>
+  <div class="back-btn">
+  <a href="table.html" class="btn">Cancel and Go Back</a>
+</div>
+
+</div>
+
+<footer class="footer">
+  <p>&copy; 2025 Provinces Info. All rights reserved.</p>
+</footer>
+
+<script>
+function openTab(tabId) {
+  // Hide all tabs
+  const tabs = document.querySelectorAll('.tab-content');
+  tabs.forEach(tab => tab.style.display = 'none');
+
+  // Remove 'active' class from all buttons
+  const buttons = document.querySelectorAll('.tab-btn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  // Show selected tab
+  document.getElementById(tabId).style.display = 'block';
+  
+  // Add active class to clicked button
+  event.currentTarget.classList.add('active');
+}
+</script>
+
+</body>
+</html>

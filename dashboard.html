@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #2c3e50;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    /* Main content */
+    .dashboard-container {
+      margin-left: 200px;
+      padding: 20px;
+      flex-grow: 1;
+      background-color: #ecf0f1;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      background-color:  #2c3e50 ;
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 250px;
+      right: 0;
+      z-index: 1;
+    }
+
+    .button-group a {
+      text-decoration: none;
+      padding: 12px;
+      margin-bottom: 10px;
+      background-color: #34495e;
+      color: white;
+      text-align: center;
+      border-radius: 5px;
+      display: block;
+      transition: background-color 0.3s;
+    }
+
+    .button-group a:hover {
+      background-color: #1abc9c;
+    }
+
+    .update-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .update-btn:hover {
+      background-color: darkred;
+    }
+
+    iframe {
+      margin-top: 80px;
+      width: 100%;
+      height: calc(100vh - 80px);
+      border: none;
+    }
+  </style>
+</head>
+<body style="background-image: url('resort3.jpg'); background-size: cover; background-repeat: no-repeat;">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="button-group">
+    <a href="viewreviews.php" target="content-frame" class="dashboard-btn">View Review</a>
+    <a href="view_admins.php" target="content-frame" class="dashboard-btn">View Admins</a>
+    <a href="view_owners.php" target="content-frame" class="dashboard-btn">View Owners</a>
+    <a href="view_customers.php" target="content-frame" class="dashboard-btn">View Customers</a>
+    <a href="viewcomplaints.php" target="content-frame" class="dashboard-btn">View Complaints</a>
+    <a href="updateadmin.php" target="content-frame" class="dashboard-btn">Update Admin</a>
+    <a href="deleteadmin.php" target="content-frame" class="dashboard-btn">Delete Admin</a>
+    <a href="view_messages.php" target="content-frame" class="dashboard-btn">View Messages</a>
+    <a href="viewbookingadmin.php" target="content-frame" class="dashboard-btn">View Bookings</a>
+  </div>
+  <form method="POST" action="logout.php" onsubmit="return confirm('Are you sure you want to logout?');">
+  <input type="submit" class="update-btn" value="Logout">
+</form>
+
+</div>
+
+<!-- Main content -->
+<div class="dashboard-container">
+  <header>
+    <h1>Hi Admin. Good Day!!!</h1>
+  </header>
+
+  <!-- Load content here -->
+  <iframe name="content-frame" src="welcomeadmin.php"></iframe>
+</div>
+
+</body>
+</html>

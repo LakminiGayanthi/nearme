@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>NearMe | Premium Restroom Booking</title>
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --dark-blue: #0A1A2F;
+      --light-gold: #F5E6C8;
+      --cream: #F8F4E9;
+      --charcoal: #333333;
+      --light-gray: #EAEAEA;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.8;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .main-header {
+      background-color: var(--dark-blue);
+      color: white;
+      padding: 25px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-right: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      padding: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: rotate(15deg);
+    }
+
+    .main-header h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(to right, var(--gold), #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--light-gold);
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(10, 26, 47, 0.85), rgba(10, 26, 47, 0.85)), 
+                  url('https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 180px 20px 100px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h2::after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      background: var(--gold);
+      bottom: -10px;
+      left: 25%;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: var(--light-gold);
+    }
+
+    .buttons-section {
+      margin: 50px 0;
+    }
+
+    .action-button {
+      display: inline-block;
+      background: transparent;
+      color: white;
+      padding: 15px 35px;
+      margin: 15px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.4s ease;
+      border: 2px solid var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .action-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .action-button:hover {
+      color: var(--dark-blue);
+    }
+
+    .action-button:hover::before {
+      width: 100%;
+    }
+
+    .feature-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(248, 244, 233, 0.9), rgba(248, 244, 233, 0.9)), 
+                  url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    .tab {
+      flex: 1 1 250px;
+      max-width: 300px;
+      padding: 40px 25px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--gold);
+    }
+
+    .tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .tab:hover::before {
+      transform: scaleX(1);
+    }
+
+    .tab img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
+    }
+
+    .tab h3 {
+      margin: 15px 0 10px;
+      font-size: 1.4rem;
+      color: var(--dark-blue);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .tab h3::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tab p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .about-us, .contact {
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-us {
+      background: linear-gradient(rgba(10, 26, 47, 0.9), rgba(10, 26, 47, 0.9)), 
+                  url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .contact {
+      background: var(--cream);
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+      color: var(--gold);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      background: var(--gold);
+      bottom: -15px;
+      left: 25%;
+    }
+
+    .about-us .section-title, .contact .section-title {
+      color: var(--gold);
+    }
+
+    .about-us p {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      font-size: 1.1rem;
+      color: var(--light-gold);
+    }
+
+    .about-us ul {
+      list-style: none;
+      padding: 0;
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .about-us li {
+      margin: 15px 0;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      text-align: left;
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-us li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .about-us li:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact form::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gold);
+    }
+
+    .contact input, .contact textarea {
+      padding: 15px 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .contact input:focus, .contact textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+    }
+
+    .contact textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact input[type="submit"] {
+      background: var(--dark-blue);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      padding: 18px;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact input[type="submit"]::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .contact input[type="submit"]:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+    }
+
+    .contact input[type="submit"]:hover::before {
+      left: 100%;
+    }
+
+    footer {
+      background-color: var(--dark-blue);
+      color: white;
+      text-align: center;
+      padding: 50px 20px 30px;
+      position: relative;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content p {
+      margin: 10px 0;
+      color: var(--light-gold);
+    }
+
+    .footer-links {
+      margin: 30px 0;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    .footer-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .footer-links a:hover::after {
+      width: 100%;
+    }
+
+    .social-icons {
+      margin: 30px 0;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 50%;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      color: var(--light-gold);
+    }
+
+    /* Luxury divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 30px auto;
+      max-width: 200px;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 992px) {
+      .hero h2 {
+        font-size: 2.8rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .logo-container {
+        margin-bottom: 15px;
+      }
+      
+      nav {
+        margin-top: 15px;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        display: inline-block;
+      }
+      
+      .hero {
+        padding: 150px 20px 80px;
+      }
+      
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+      
+      .feature-tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .tab {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .action-button {
+        padding: 12px 25px;
+        margin: 10px 5px;
+      }
+      
+      .contact form {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="logo-removebg-preview.png" alt="NearMe Logo" class="logo floating" />
+      <h1>NearMe Restrooms</h1>
+    </div>
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Exclusive Restroom Booking Experience</h2>
+    <p>Discover premium, hygienic restrooms and resting spaces across all provinces with our luxury booking platform.</p>
+    
+    <div class="divider"></div>
+    
+    <p><b>SELECT YOUR ACCESS LEVEL</b></p>
+    
+    <!-- Buttons Section -->
+    <div class="buttons-section">
+      <a href="adminlogin.php" class="action-button">Admin Portal</a>
+      <a href="cuslogin.php" class="action-button">Guest Access</a>
+      <a href="ownerlogin.php" class="action-button">Owner Login</a>
+    </div>
+  </section>
+
+  <!-- Feature Tabs -->
+  <div class="feature-tabs">
+    <div class="tab">
+      <img src="https://cdn-icons-png.flaticon.com/512/2913/2913104.png" alt="Clean Facilities" />
+      <h3>Luxury Standards</h3>
+      <p>Only the finest facilities that meet our rigorous cleanliness and comfort criteria.</p>
+    </div>
+    <div class="tab">
+      <img src="https://cdn-icons-png.flaticon.com/512/484/484613.png" alt="Accessible Locations" />
+      <h3>Nationwide Network</h3>
+      <p>Premium locations available across all major provinces and travel routes.</p>
+    </div>
+    <div class="tab">
+      <img src="https://cdn-icons-png.flaticon.com/512/2459/2459773.png" alt="Safe & Secure" />
+      <h3>Discreet & Secure</h3>
+      <p>Your comfort and privacy are our top priorities at every location.</p>
+    </div>
+    <div class="tab">
+      <img src="https://cdn-icons-png.flaticon.com/512/3059/3059518.png" alt="24/7 Support" />
+      <h3>Concierge Service</h3>
+      <p>Dedicated support available around the clock for your convenience.</p>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about-us" id="about">
+    <h2 class="section-title">About NearMe Services</h2>
+    <p>Our exclusive platform redefines travel comfort by connecting discerning users with luxury and better restroom facilities that meet the highest standards of luxury and hygiene.</p>
+    
+    <ul>
+      <li>Real-time availability of premium facilities</li>
+      <li>Rigorous quality verification process</li>
+      <li>Discreet booking for All clients</li>
+      <li>Complaints Submission Available</li>
+      <li>Partnerships with luxury establishments</li>
+      <li>Personalized data handling</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Concierge Contact</h2>
+    <form action="submit_contact.php" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="tel" name="phone" placeholder="Contact Number" required />
+      <input type="text" name="subject" placeholder="Subject" required />
+      <textarea name="message" placeholder="How may we assist you?" required></textarea>
+      <input type="submit" value="Request Assistance" />
+    </form>
+  </section>
+
+    <section id="terms" class="terms-section" style="
+      background-color: #f9f9f9;
+      padding: 60px 20px;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.7;
+      color: #333;
+  ">
+      <div class="container" style="
+          max-width: 1000px;
+          margin: 0 auto;
+          background: white;
+          padding: 40px;
+          border-radius: 10px;
+          box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+          border-top: 4px solid var(--gold);
+      ">
+          <h2 style="
+              text-align: center;
+              color: var(--dark-blue);
+              font-family: 'Playfair Display', serif;
+              font-size: 2.2rem;
+              margin-bottom: 30px;
+              padding-bottom: 15px;
+              border-bottom: 2px solid #e1e1e1;
+          ">Terms & Conditions</h2>
+          
+          <div class="terms-content" style="margin-bottom: 30px;">
+              <h3 style="color: var(--dark-blue); margin: 25px 0 15px; font-size: 1.4rem; font-family: 'Playfair Display', serif;">1. Booking Policy</h3>
+              <ul style="margin-left: 20px; list-style-type: disc; padding-left: 20px;">
+                  <li style="margin-bottom: 10px;">All bookings are subject to availability at the time of reservation.</li>
+                  <li style="margin-bottom: 10px;">A valid time and date selection is required to successfully confirm your booking.</li>
+                  <li style="margin-bottom: 10px;">No other bookings can be made at the same time.</li>
+                  <li>The Restroom fees are set hourly</li>
+              </ul>
+              
+              
+              
+              <h3 style="color: var(--dark-blue); margin: 25px 0 15px; font-size: 1.4rem; font-family: 'Playfair Display', serif;">2. Usage Guidelines</h3>
+              <ul style="margin-left: 20px; list-style-type: disc; padding-left: 20px;">
+                  <li style="margin-bottom: 10px;">Facilities must be left in the same condition as found.</li>
+                  <li style="margin-bottom: 10px;">Any damage to property will result in additional charges.</li>
+                  <li style="margin-bottom: 10px;">Commercial use of the facilities is strictly prohibited.</li>
+                  <li>Smoking is not permitted in any restroom facility.</li>
+              </ul>
+              
+              <h3 style="color: var(--dark-blue); margin: 25px 0 15px; font-size: 1.4rem; font-family: 'Playfair Display', serif;">3. Privacy Policy</h3>
+              <p style="margin-bottom: 15px;">We collect personal information solely for the purpose of processing your booking and improving our services. Your data will never be shared with third parties without your explicit consent.</p>
+              
+              <h3 style="color: var(--dark-blue); margin: 25px 0 15px; font-size: 1.4rem; font-family: 'Playfair Display', serif;">4. Liability</h3>
+              <p style="margin-bottom: 15px;">NearMe acts solely as a booking platform and is not responsible for the condition of third-party facilities. Any issues with facilities should be reported immediately to the location owner and to our customer service team.</p>
+          </div>
+          
+          <div class="acceptance" style="
+              background-color: #f0f7ff;
+              padding: 20px;
+              border-radius: 8px;
+              border-left: 4px solid var(--gold);
+              margin-top: 30px;
+          ">
+              <p style="font-weight: 600; margin-bottom: 10px;">By using our platform, you agree to these terms and conditions.</p>
+              <p style="font-size: 0.9rem; color: #666;">Last updated: January 2024. We reserve the right to modify these terms at any time. Continued use of the service constitutes acceptance of any changes.</p>
+          </div>
+      </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#contact">Concierge</a>
+        <a href="adminlogin.php">Admin</a>
+        <a href="#terms">Privacy</a>
+        <a href="#terms">Terms</a>
+      </div>
+      
+      <p>NearMe Premium Headquarters<br>Galle south, Town, Galle District</p>
+      
+      <div class="divider"></div>
+      
+      <p class="copyright">© 2025 NearMe Premium. All rights reserved.<br>The luxury restroom booking experience.</p>
+    </div>
+  </footer>
+</body>
+</html>

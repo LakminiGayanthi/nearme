@@ -1,0 +1,86 @@
+/* General body styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100vh;
+}
+
+/* Signup form container */
+.signup-container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(44, 62, 80, 0.2);
+}
+
+/* Heading */
+.signup-container h2 {
+  background-color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+/* Labels */
+form label {
+  display: block;
+  margin-bottom: 5px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Input fields */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #aab7c4;
+  border-radius: 25px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Submit button */
+form input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form input[type="submit"]:hover {
+  background-color: #1a252f;
+}
+
+/* Footer note */
+.signup-container p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Link styling in footer */
+.signup-container a {
+  color: #2c3e50;
+  text-decoration: underline;
+}
+
+/* Error message */
+.error {
+  color: red;
+  text-align: center;
+  margin-bottom: 15px;
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>NearMe | Book Restrooms & Resting Places</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    .main-header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin-right: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background-color: #dfbf9f;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .buttons-section {
+      margin-top: 40px;
+    }
+
+    .action-button {
+      display: inline-block;
+      background-color: white;
+      color: #3498db;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .action-button:hover {
+      background-color: #ecf0f1;
+    }
+
+    .feature-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+
+    .tab {
+      flex: 1 1 200px;
+      max-width: 250px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .tab:hover {
+      transform: translateY(-5px);
+    }
+
+    .tab img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .tab h3 {
+      margin: 10px 0 8px;
+      font-size: 1.1rem;
+      color: #2c3e50;
+    }
+
+    .tab p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .about-us, .contact {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .about-us h2, .contact h2 {
+      margin-bottom: 20px;
+    }
+
+    .about-us ul {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .about-us li {
+      margin: 10px 0;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .contact input[type="submit"] {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .contact input[type="submit"]:hover {
+      background-color: #2980b9;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .feature-tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav {
+        margin-top: 15px;
+        text-align: center;
+        width: 100%;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="logo-removebg-preview.png" alt="RestEase Logo" class="logo" />
+      <h1>NearMe Restrooms & Resting Places</h1>
+    </div>
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Welcome to NearMe</h2>
+    <p>Helping travelers easily book clean and accessible restrooms in real-time across all provinces.</p>
+
+    <!-- Feature Tabs -->
+    <div class="feature-tabs" style="background-image: url('wide.jpg'); background-size: cover; background-repeat: no-repeat;">
+      <div class="tab">
+        <img src="images/clean.jpeg" alt="Clean Facilities" />
+        <h3>Clean Facilities</h3>
+        <p>We ensure hygiene by listing only verified and regularly sanitized restrooms.</p>
+      </div>
+      <div class="tab">
+        <img src="images/accessible.jpeg" alt="Accessible Locations" />
+        <h3>Accessible Provinces</h3>
+        <p>Easily locate restrooms near you according the province you are in.</p>
+      </div>
+      <div class="tab">
+        <img src="images/secure.jpeg" alt="Safe & Secure" />
+        <h3>Safe & Secure</h3>
+        <p>All listings are reviewed to guarantee your safety and comfort.</p>
+      </div>
+      <div class="tab">
+        <img src="images/support.png" alt="24/7 Support" />
+        <h3>24/7 Support</h3>
+        <p>Need help? Our customer service is always available to assist you.</p>
+      </div>
+    </div>
+    <br><hr>
+    <p><center><b> SELECT THE USER TYPE YOU WANT TO LOGIN!</b></center></p>
+    <!-- Buttons Section -->
+    <div class="buttons-section">
+      <a href="adminlogin.php" class="action-button">Admin</a>
+      <a href="cuslogin.php" class="action-button">Customer</a>
+      <a href="ownerlogin.php" class="action-button">Owner</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-us" id="about" style="background-image: url('wide1.jpg'); background-size: cover; background-repeat: no-repeat;">
+    <h2>About NearMe</h2>
+    <p>NearMe online platform is designed to make your journey stress-free by helping you find clean, accessible restrooms and resting spaces.</p>
+    <ul>
+      <li>Real-time booking system</li>
+      <li>Verified and rated restrooms</li>
+      <li>Trusted by thousands of users</li>
+      <li>Multi-role platform: Admins, Owners, Customers</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact" style="background-image: url('wide1.jpg'); background-size: cover; background-repeat: no-repeat;">
+    <h2>Contact Us</h2>
+    <form action="submit_contact.php" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="tel" name="phone" placeholder="Your Phone Number" required />
+      <input type="text" name="subject" placeholder="Subject" required />
+      <textarea name="message" placeholder="Your Message or Questions" required></textarea>
+      <input type="submit" value="Send Message" />
+    </form>
+  </section>
+
+  <!-- Footer -->
+ <footer>
+  <div class="footer-content">
+    <p>© 2025 RestEase Platform. All rights reserved.</p>
+    <p>Contact us: <a href="mailto:support@restease.com" style="color: #fff;">support@restease.com</a> | +1 800-555-REST</p>
+
+    <div class="footer-links">
+      
+      <a href="#about">AboutUs</a>
+      <a href="#contact">Contact</a>
+      <a href="adminlogin.php">Admin Login</a>
+    </div>
+
+    <div class="social-icons">
+  <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+  <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+</div>
+
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Province Table</title>
+  <link rel="stylesheet" href="custb.css">
+</head>
+<body style="background-image: url('3d.jpg'); background-size: cover; background-repeat: no-repeat;">
+<div class="container">
+  <h1>Province Management</h1>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Province</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Near Me Restroom N</td>
+          <td>North</td>
+          <td><a href="cusnorth.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom E</td>
+          <td>East</td>
+          <td><a href="cuseast.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom S</td>
+          <td>South</td>
+          <td><a href="cussouth.php" class="btn">Go</a></td>
+        </tr>
+        <tr>
+          <td>Near Me Restroom W</td>
+          <td>West</td>
+          <td><a href="cuswest.php" class="btn">Go</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="buttons">
+    <a href="customerupdate.php" class="action-btn">Update Customer</a>
+    <a href="submitreview.php" class="action-btn">Submit Review</a>
+    <a href="submitcomplaint.php" class="action-btn">Submit Complaint</a>
+    <a href="deletecustomer.php" class="action-btn">Delete Customer</a>
+    
+    <form method="POST" action="logout.php" onsubmit="return confirm('Are you sure you want to logout?');">
+  <input type="submit" class="logout-btn" value="Logout">
+</form>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* General reset and styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #2c3e50;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+header .logo {
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style-type: none;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1em;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #2c3e50;
+  color: #fff;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Tabs Container */
+.tabs-container {
+  width: 80%;
+  margin: 30px auto;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+/* Tab Buttons */
+.tab-buttons {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 2px solid #ddd;
+}
+
+.tab-btn {
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  font-size: 1.1em;
+  cursor: pointer;
+  width: 23%;
+  text-align: center;
+  border-radius: 8px 8px 0 0;
+  transition: background-color 0.3s ease;
+}
+
+.tab-btn:hover {
+  background-color: #2980b9;
+}
+
+.tab-btn.active {
+  background-color: #2980b9;
+  font-weight: bold;
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  padding: 20px;
+}
+
+.tab-content h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  color: #3498db;
+}
+
+.tab-content p {
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: #555;
+}
+
+.tab-btn-link {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #3498db;
+  color: #fff;
+  font-size: 1.1em;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.tab-btn-link:hover {
+  background-color: #2980b9;
+}
+
+.back-btn {
+      display: block;
+      width: fit-content;
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .btn {
+      background-color: #3498db;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tab-buttons {
+    flex-direction: column;
+  }
+
+  .tab-btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .tabs-container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-btn {
+    font-size: 1em;
+  }
+
+  .tab-content h2 {
+    font-size: 1.5em;
+  }
+
+  .tab-content p {
+    font-size: 1.1em;
+  }
+}

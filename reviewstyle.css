@@ -1,0 +1,64 @@
+/* Reset basic styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px;
+}
+
+/* Main container */
+.review-list-container {
+  max-width: 800px;
+  margin: auto;
+  background-color: rgba(225,255,255,0.7);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+.review-list-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* Reviews grid */
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each review card */
+.review-card {
+  background: #e9f5ff;
+  padding: 20px;
+  border-left: 6px solid #007bff;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Review description text */
+.review-card .description {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+/* Username text */
+.review-card .username {
+  font-size: 14px;
+  color: #007bff;
+  text-align: right;
+}
